@@ -45,12 +45,14 @@ jq '{member, role, key, permissions, budgets}' <<< "$root"
 ```bash
 book_url=$(jq -er '.links.budget' <<< "$root")
 book=$(drengi_api "$book_url")
-jq '{name, mainAsset, timezone, links, actions}' <<< "$book"
+jq '{id, login, name, mainAsset, timezone, links, actions}' <<< "$book"
 
 drengi_link() {
   jq -er --arg name "$1" '.links[$name]' <<< "$book"
 }
 ```
+
+Поле `id` — постоянный идентификатор бюджета. Поле `login` — его [короткий адрес](/ru/docs/budget/#login) или `null`, если логин ещё не выбран. Например, при логине `family` в ссылках будет `/api/v1/budgets/family`. Адреса с постоянным ID и любым прежним логином тоже работают.
 
 Иди по `links` из ответа. Сервер оставляет в нём ссылки, доступные этому ключу. В `actions` — методы и адреса для [записи](/ru/docs/api/write/).
 
