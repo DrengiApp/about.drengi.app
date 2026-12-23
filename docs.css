@@ -1,0 +1,158 @@
+:root {
+  color-scheme: dark light;
+  --paper: #0e1519;
+  --ink: #f7f7ef;
+  --text: #dce5e4;
+  --muted: #b4c2c6;
+  --mint: #80e6b4;
+  --tint: #16332c;
+  --panel: #182328;
+  --rule: #324246;
+  --gold: #ffcb69;
+  font: 100%/1.55 system-ui, sans-serif;
+  color: var(--text);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --paper: #faf9f2;
+    --ink: #112923;
+    --text: #203831;
+    --muted: #445c58;
+    --mint: #07664b;
+    --tint: #d9f2e4;
+    --panel: #efefe7;
+    --rule: #d1d8ce;
+    --gold: #956100;
+  }
+}
+
+body, h1, h2, h3 { margin: 0 }
+a { color: var(--mint); text-underline-offset: .18em; text-decoration-thickness: .07em }
+a:hover { text-decoration: underline; text-decoration-thickness: .12em }
+:focus-visible { outline: .18rem solid var(--mint); outline-offset: .16rem }
+.skip:not(:focus) { position: absolute; clip-path: inset(100%) }
+.skip:focus { display: inline-block; margin: 1rem }
+header { border-bottom: 1px solid var(--rule) }
+.bar, .layout { max-inline-size: 72rem; padding-inline: clamp(1rem, 5vw, 4rem); margin: auto }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; padding-block: 1.05rem }
+.bar a, .chapters a, .steps a { text-decoration: none }
+.bar a:hover, .chapters a:hover, .steps a:hover { text-decoration: underline }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--ink);
+  font-size: 1.45rem;
+  font-weight: 740;
+  letter-spacing: -.035em;
+}
+.home { font-weight: 600 }
+.version { margin-inline-start: auto; font-size: .9rem; color: var(--muted) }
+
+.layout { display: grid; grid-template-columns: 16rem minmax(0, 43rem); column-gap: clamp(2rem, 7vw, 6.5rem) }
+.chapters {
+  align-self: start;
+  position: sticky;
+  top: 0;
+  font-size: .965rem;
+  line-height: 1.35;
+}
+.chapters button { display: none }
+#chapters {
+  position: relative;
+  max-block-size: calc(100dvh - 5rem);
+  box-sizing: border-box;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+  padding: 2rem .6rem 2rem .3rem;
+  margin-inline-start: -.9rem;
+}
+.chapters p, .section { color: var(--ink); font-weight: 680 }
+.chapters p { margin: 1.25rem .6rem .25rem }
+.chapters a { display: block; color: var(--muted); padding: .4rem .6rem; border-radius: .45rem }
+.chapters a:hover { color: var(--ink); background: var(--panel) }
+.chapters [aria-current] { background: var(--tint); color: var(--mint); font-weight: 670; border-inline-start: .22rem solid currentColor }
+main { padding-block: clamp(2rem, 5vw, 4rem); font-size: 1.09rem; line-height: 1.6 }
+.section { margin: 0 0 .7rem; color: var(--mint); font-size: .96rem }
+h1, h2, h3 { color: var(--ink); line-height: 1.18; text-wrap: balance; letter-spacing: -.025em }
+h1 { font-size: clamp(2rem, 1.45rem + 2vw, 3.1rem); margin-bottom: 1.2rem }
+h2 { margin-block: 1.65em .65em; font-size: clamp(1.42rem, 1.13rem + 1vw, 1.85rem) }
+h3 { margin-block: 1.4em .6em; font-size: 1.23rem }
+h2, h3, main { scroll-margin-block-start: 1.25rem }
+strong { color: var(--ink); font-weight: 650 }
+p, li { text-wrap: pretty }
+ol, ul { padding-inline-start: 1.45rem }
+li + li { margin-block-start: .55rem }
+li::marker { color: var(--mint); font-weight: 650 }
+#markdown-toc { font-size: .96rem; list-style: none; padding: 0; margin: 1.5rem 0 }
+#markdown-toc li { margin-block-start: .3rem }
+blockquote {
+  margin: 1.5rem 0;
+  padding-inline-start: 1rem;
+  border-inline-start: .2rem solid var(--gold);
+}
+table { border-collapse: collapse; font-size: .955em; width: 100%; margin: 1.3rem 0; overflow-wrap: normal; hyphens: auto }
+td code { overflow-wrap: anywhere; hyphens: none }
+td, th { vertical-align: top; text-align: start; padding: .65rem .5rem; border-bottom: 1px solid var(--rule) }
+th { color: var(--ink); font-weight: 680 }
+td:first-child, th:first-child { padding-inline-start: 0 }
+td:last-child, th:last-child { padding-inline-end: 0 }
+code, pre, kbd { font-family: ui-monospace, monospace }
+code, kbd { padding: .07em .25em; background: var(--panel); border-radius: .25rem; font-size: .88em }
+pre { background: var(--panel); border-radius: .8rem; padding: 1rem; line-height: 1.45; white-space: pre-wrap }
+pre code { padding: 0; font-size: .84em }
+.steps { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1.5rem; display: flex; gap: 1rem }
+.steps a { max-inline-size: 49%; font-weight: 600 }
+.steps [rel="next"] { text-align: end; margin-inline-start: auto }
+.steps span, .top { display: block; font-size: .9rem; color: var(--muted); font-weight: 450 }
+.top { margin: 2rem auto 0; inline-size: fit-content }
+
+@media (max-width: 56rem) {
+  .layout { display: block; max-inline-size: 43rem }
+  .chapters { position: static; padding-block-start: .75rem }
+  .chapters button:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font: inherit;
+    font-weight: 650;
+    color: var(--ink);
+    padding: .75rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: .65rem;
+    cursor: pointer;
+  }
+  .chapters button::after { content: ""; border: solid currentColor; border-width: 0 .12rem .12rem 0; padding: .23rem; rotate: 45deg }
+  .chapters button[aria-expanded="true"]::after { rotate: 225deg }
+  .chapters button:not([hidden])[aria-expanded="false"] + #chapters { display: none }
+  #chapters { max-block-size: none; padding-block: .5rem 1rem; border-bottom: 1px solid var(--rule) }
+  .chapters a { padding-block: .7rem }
+  main { font-size: 1.04rem }
+}
+@media (max-width: 30rem) {
+  .version { display: none }
+  .brand { font-size: 1.24rem; gap: .4rem }
+  .bar { gap: .6rem; justify-content: space-between }
+  .home { font-size: .94rem }
+  pre { font-size: .94em; padding: .75rem }
+  table { font-size: .9em }
+  th, td { padding-inline: .28rem }
+}
+@media (forced-colors: active) {
+  [aria-current] { outline: 2px solid LinkText }
+  :focus-visible { outline-color: Highlight }
+}
+@media print {
+  :root { color-scheme: light }
+  header, .chapters, .steps, .top, .skip, #markdown-toc { display: none }
+  .layout { display: block; padding: 0 }
+  main { font-size: 11pt }
+  a, strong, h1, h2, h3, .section, body { color: black }
+  pre, tr { break-inside: avoid }
+  h2, h3 { break-after: avoid }
+}

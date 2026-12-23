@@ -16,7 +16,6 @@
       --mint: #80e6b4;
       --muted: #b4c2c6;
       --button-ink: #103227;
-      --dot: #ffcb69;
       font: 100%/1.5 system-ui, sans-serif;
       background: var(--paper);
       color: var(--ink);
@@ -28,7 +27,6 @@
         --mint: #0a7455;
         --muted: #445c58;
         --button-ink: white;
-        --dot: #b87100;
       }
     }
     body {
@@ -39,7 +37,7 @@
       display: grid;
       grid-template-rows: auto 1fr;
     }
-    header, .brand, .status, .links, a {
+    header, .brand, .links, a {
       display: flex;
       align-items: center;
       gap: .65rem;
@@ -50,15 +48,7 @@
       padding-block: clamp(1.25rem, 5dvh, 3.5rem);
     }
     .brand { font-size: 1.65rem; font-weight: 700; letter-spacing: -.035em }
-    .status { color: var(--muted); font-size: .9rem }
-    .status::before {
-      content: "";
-      flex: none;
-      width: .5rem;
-      height: .5rem;
-      background: var(--dot);
-      border-radius: 50%;
-    }
+    header a { min-block-size: 2.5rem; color: var(--muted); font-size: .95rem; gap: .35rem }
     main {
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -81,14 +71,14 @@
       color: var(--muted);
       text-wrap: pretty;
     }
-    .links { gap: .75rem 1.8rem; flex-wrap: wrap }
+    .links { gap: .5rem 1.5rem; flex-wrap: wrap }
     a {
       min-block-size: 3.25rem;
       color: inherit;
       font-weight: 650;
       text-decoration: none;
     }
-    .install {
+    .docs {
       background: var(--mint);
       color: var(--button-ink);
       padding-inline: 1.45rem;
@@ -105,17 +95,15 @@
     }
     @media (max-width: 26rem) {
       .brand { font-size: 1.35rem; gap: .45rem }
-      .status { font-size: .8rem; line-height: 1.25; gap: .45rem }
       .links { gap: .5rem 1rem; font-size: .95rem }
-      .install { padding-inline: 1rem }
+      .docs { padding-inline: 1rem }
     }
     @media (max-width: 22rem) {
-      .status { max-inline-size: 8.5em }
       header { padding-block: 1rem }
-      .wallet { max-inline-size: 36dvh }
+      .wallet { max-inline-size: 34dvh }
     }
     @media (forced-colors: active) {
-      .install { outline: 1px solid LinkText }
+      .docs { outline: 1px solid LinkText }
       a:focus-visible { outline: 3px solid Highlight }
     }
   </style>
@@ -123,23 +111,23 @@
 <body>
   <header>
     <div class="brand"><img src="mark.svg" alt="" width="38" height="38">Дреньги</div>
-    <div class="status">Закрытое тестирование</div>
+    <a href="https://github.com/DrengiApp/drengi">Код на GitHub
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 14 14 4M5 4h9v9"/>
+      </svg>
+    </a>
   </header>
   <main>
     <div>
       <h1>Свой бюджет. <span>Свои данные.</span></h1>
       <p>Веди учёт сам, с семьёй или командой. Дреньги хранят записи на твоём компьютере или сервере.</p>
       <div class="links">
-        <a class="install" href="https://github.com/DrengiApp/drengi#вход-и-запуск">Как установить
+        <a class="docs" href="/ru/">Документация
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 10h14m-6-6 6 6-6 6"/>
           </svg>
         </a>
-        <a href="https://github.com/DrengiApp/drengi">GitHub
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 14 14 4M5 4h9v9"/>
-          </svg>
-        </a>
+        <a href="/ru/install/">Установка</a>
       </div>
     </div>
     <img class="wallet" src="wallet.svg" alt="" width="540" height="490">

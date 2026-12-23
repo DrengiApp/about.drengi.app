@@ -1,0 +1,14 @@
+url: https://about.drengi.app
+permalink: pretty
+theme: null
+exclude: [README.md]
+kramdown:
+  input: GFM
+  syntax_highlighter: none
+  toc_levels: "2"
+defaults:
+  - scope:
+      path: ru
+    values:
+      layout: docs
+      lang: ru

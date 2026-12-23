@@ -1,0 +1,57 @@
+{% assign ui = site.data[page.lang] -%}
+{% assign pages = site.pages | where: "lang", page.lang | sort: "order" -%}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>{{ page.title | escape }} · Дреньги</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/docs.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">{{ ui.skip }}</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="/"><img src="/mark.svg" alt="" width="32" height="32">Дреньги</a>
+      <a class="home" href="/{{ page.lang }}/">{{ ui.docs }}</a>
+      <a class="version" href="https://github.com/DrengiApp/drengi/releases/latest">{{ ui.download }} ↗</a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="chapters" aria-label="{{ ui.sections }}">
+      <button hidden aria-expanded="false" aria-controls="chapters">{{ ui.sections }}</button>
+      <div id="chapters">
+        {% for item in pages %}
+          {% if item.section != group %}<p>{{ item.section }}</p>{% endif %}
+          {% assign group = item.section %}
+          <a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.nav | default: item.title | escape }}</a>
+          {% if item.url == page.url %}
+            {% unless forloop.first %}
+              {% assign before = forloop.index0 | minus: 1 %}
+              {% assign previous = pages[before] %}
+            {% endunless %}
+            {% assign next = pages[forloop.index] %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </nav>
+    <main id="main" tabindex="-1">
+      <article>
+        {% if page.section %}<p class="section">{{ page.section }}</p>{% endif %}
+        <h1>{{ page.title | escape }}</h1>
+        {{ content }}
+      </article>
+      <nav class="steps" aria-label="{{ ui.docs }}">
+        {% if previous %}<a rel="prev" href="{{ previous.url }}"><span>← {{ ui.previous }}</span>{{ previous.nav | default: previous.title | escape }}</a>{% endif %}
+        {% if next %}<a rel="next" href="{{ next.url }}"><span>{{ ui.next }} →</span>{{ next.nav | default: next.title | escape }}</a>{% endif %}
+      </nav>
+      <a class="top" href="#top">{{ ui.top }} ↑</a>
+    </main>
+  </div>
+  <script src="/docs.js"></script>
+</body>
+</html>
