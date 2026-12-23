@@ -98,6 +98,7 @@ table { border-collapse: collapse; font-size: .955em; width: 100%; margin: 1.3re
 td code { overflow-wrap: anywhere; hyphens: none }
 td, th { vertical-align: top; text-align: start; padding: .65rem .5rem; border-bottom: 1px solid var(--rule) }
 th { color: var(--ink); font-weight: 680 }
+.terms th { hyphens: none }
 td:first-child, th:first-child { padding-inline-start: 0 }
 td:last-child, th:last-child { padding-inline-end: 0 }
 code, pre, kbd { font-family: ui-monospace, monospace }
