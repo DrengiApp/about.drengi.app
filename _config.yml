@@ -2,13 +2,17 @@ url: https://about.drengi.app
 permalink: pretty
 theme: null
 exclude: [README.md]
+plugins: [jekyll-redirect-from]
+whitelist: [jekyll-redirect-from]
+redirect_from:
+  json: false
 kramdown:
   input: GFM
   syntax_highlighter: none
   toc_levels: "2"
 defaults:
   - scope:
-      path: ru
+      path: ru/docs
     values:
       layout: docs
       lang: ru

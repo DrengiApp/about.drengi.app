@@ -1,0 +1,15 @@
+{% assign target = page.redirect.to | remove_first: site.url -%}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Страница переехала · Дреньги</title>
+  <link rel="canonical" href="{{ page.redirect.to | escape }}">
+  <meta name="robots" content="noindex">
+  <script>location.replace({{ target | jsonify }} + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ target | escape }}"></noscript>
+</head>
+<body><a href="{{ target | escape }}">Открыть статью по новому адресу</a></body>
+</html>

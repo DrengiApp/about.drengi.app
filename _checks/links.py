@@ -12,9 +12,12 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = []
         self.path = path
+        self.redirect = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "meta" and attrs.get("http-equiv") == "refresh":
+            self.redirect = attrs["content"].removeprefix("0; url=")
         if "id" in attrs:
             assert attrs["id"] not in self.ids, (self.path, "duplicate ID", attrs["id"])
             self.ids.add(attrs["id"])
@@ -30,7 +33,12 @@ for filename in root.rglob("index.html"):
     pages[path] = Page(path)
     pages[path].feed(filename.read_text(encoding="utf-8"))
 
-assert "/" in pages and "/ru/" in pages, "Build the site first"
+assert {"/", "/ru/", "/ru/docs/"} <= pages.keys(), "Build the site first"
+redirects = {path: page.redirect for path, page in pages.items() if page.redirect}
+assert redirects.get("/ru/drebedengi/") == "/ru/docs/drebedengi/", "Check jekyll-redirect-from"
+for path, dest in redirects.items():
+    assert dest in pages and dest not in redirects and dest in pages[path].links, (path, dest)
+
 seen = set()
 pending = ["/"]
 while pending:
@@ -44,11 +52,13 @@ while pending:
             continue
         dest = unquote(target.path)
         if dest in pages:
+            assert dest not in redirects, (path, "link to old address", link)
             pending.append(dest)
             if target.fragment:
                 assert unquote(target.fragment) in pages[dest].ids, (path, link)
         else:
             assert (root / dest.lstrip("/")).is_file(), (path, link)
 
-assert seen == pages.keys(), ("unreachable", pages.keys() - seen)
-print(f"OK: {len(seen)} pages, internal links and fragment IDs")
+unreachable = pages.keys() - seen - redirects.keys()
+assert not unreachable, ("unreachable", unreachable)
+print(f"OK: {len(seen)} pages, {len(redirects)} redirects, internal links and fragment IDs")
