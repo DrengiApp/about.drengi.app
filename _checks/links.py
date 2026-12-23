@@ -24,6 +24,8 @@ class Page(HTMLParser):
         for attr in ("href", "src"):
             if attr in attrs:
                 self.links.append(attrs[attr])
+        for target in attrs.get("aria-controls", "").split():
+            self.links.append("#" + target)
 
 
 root = Path(argv[1] if len(argv) > 1 else "_site")

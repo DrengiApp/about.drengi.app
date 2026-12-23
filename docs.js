@@ -19,3 +19,18 @@ new ResizeObserver(() => {
     chapters.scrollTop = current.offsetTop - chapters.clientHeight / 2
   }
 }).observe(chapters)
+
+const copyPrompt = document.querySelector('.prompt button')
+if (copyPrompt && navigator.clipboard?.writeText) {
+  copyPrompt.hidden = false
+  copyPrompt.addEventListener('click', async () => {
+    const prompt = document.getElementById(copyPrompt.getAttribute('aria-controls'))
+    const status = document.querySelector('.prompt [role="status"]')
+    try {
+      await navigator.clipboard.writeText(prompt.textContent)
+      status.textContent = 'Скопировано'
+    } catch {
+      status.textContent = 'Выдели текст ниже и скопируй вручную.'
+    }
+  })
+}
