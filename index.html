@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Дреньги — личный и совместный учёт денег</title>
+  <meta name="description" content="Веди бюджет сам, с семьёй или командой. Дреньги хранят данные на твоём компьютере или сервере. Открытый код, разные валюты и импорт из Дребеденег.">
+  <link rel="canonical" href="https://about.drengi.app/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: dark light;
+      --paper: #0e1519;
+      --ink: #f7f7ef;
+      --mint: #80e6b4;
+      --muted: #b4c2c6;
+      --button-ink: #103227;
+      --dot: #ffcb69;
+      font: 100%/1.5 system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --paper: #faf9f2;
+        --ink: #112923;
+        --mint: #0a7455;
+        --muted: #445c58;
+        --button-ink: white;
+        --dot: #b87100;
+      }
+    }
+    body {
+      max-inline-size: 71rem;
+      margin: auto;
+      padding-inline: 6%;
+      min-block-size: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    header, .brand, .status, .links, a {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+    }
+    header {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding-block: clamp(1.25rem, 5dvh, 3.5rem);
+    }
+    .brand { font-size: 1.65rem; font-weight: 700; letter-spacing: -.035em }
+    .status { color: var(--muted); font-size: .9rem }
+    .status::before {
+      content: "";
+      flex: none;
+      width: .5rem;
+      height: .5rem;
+      background: var(--dot);
+      border-radius: 50%;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 2%;
+      padding-block: 2rem max(4rem, 13dvh);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.35rem, 1rem + 4.6vw, 4.8rem);
+      font-weight: 720;
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+    h1 span { display: block; color: var(--mint) }
+    p {
+      max-inline-size: 38ch;
+      margin-block: 1.5rem 2rem;
+      font-size: clamp(1.05rem, .8rem + .55vw, 1.25rem);
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .links { gap: .75rem 1.8rem; flex-wrap: wrap }
+    a {
+      min-block-size: 3.25rem;
+      color: inherit;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .install {
+      background: var(--mint);
+      color: var(--button-ink);
+      padding-inline: 1.45rem;
+      border-radius: .85rem;
+    }
+    a:hover { text-decoration: underline; text-underline-offset: .25em }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px }
+    .wallet { width: 100%; height: auto }
+    @media (max-width: 53rem) {
+      main { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 3dvh 1rem }
+      h1 { font-size: clamp(2.1rem, 1rem + 7.3vw, 4.6rem) }
+      p { margin-block: 1.2rem 1.5rem }
+      .wallet { max-inline-size: min(25rem, 40dvh); justify-self: center }
+    }
+    @media (max-width: 26rem) {
+      .brand { font-size: 1.35rem; gap: .45rem }
+      .status { font-size: .8rem; line-height: 1.25; gap: .45rem }
+      .links { gap: .5rem 1rem; font-size: .95rem }
+      .install { padding-inline: 1rem }
+    }
+    @media (max-width: 22rem) {
+      .status { max-inline-size: 8.5em }
+      header { padding-block: 1rem }
+      .wallet { max-inline-size: 36dvh }
+    }
+    @media (forced-colors: active) {
+      .install { outline: 1px solid LinkText }
+      a:focus-visible { outline: 3px solid Highlight }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="mark.svg" alt="" width="38" height="38">Дреньги</div>
+    <div class="status">Закрытое тестирование</div>
+  </header>
+  <main>
+    <div>
+      <h1>Свой бюджет. <span>Свои данные.</span></h1>
+      <p>Веди учёт сам, с семьёй или командой. Дреньги хранят записи на твоём компьютере или сервере.</p>
+      <div class="links">
+        <a class="install" href="https://github.com/DrengiApp/drengi#вход-и-запуск">Как установить
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10h14m-6-6 6 6-6 6"/>
+          </svg>
+        </a>
+        <a href="https://github.com/DrengiApp/drengi">GitHub
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14 14 4M5 4h9v9"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <img class="wallet" src="wallet.svg" alt="" width="540" height="490">
+  </main>
+</body>
+</html>
