@@ -37,7 +37,7 @@ Compose поднимает три службы. PHP, Node и PostgreSQL на с�
 
 ## Скачать и проверить архив {#download}
 
-В [выпуске 0.3.0 на GitHub](https://github.com/DrengiApp/drengi/releases/tag/v0.3.0) открой **Assets**. Скачай [архив приложения](https://github.com/DrengiApp/drengi/releases/download/v0.3.0/drengi-server-0.3.0.tar.gz) и [файл SHA256SUMS](https://github.com/DrengiApp/drengi/releases/download/v0.3.0/SHA256SUMS). Положи их рядом в пустой каталог и перейди в него.
+В [выпуске 0.4.0 на GitHub](https://github.com/DrengiApp/drengi/releases/tag/v0.4.0) открой **Assets**. Скачай [архив приложения](https://github.com/DrengiApp/drengi/releases/download/v0.4.0/drengi-server-0.4.0.tar.gz) и [файл SHA256SUMS](https://github.com/DrengiApp/drengi/releases/download/v0.4.0/SHA256SUMS). Положи их рядом в пустой каталог и перейди в него.
 
 В Linux выполни `sha256sum -c SHA256SUMS`, в macOS — `shasum -a 256 -c SHA256SUMS`. Убедись, что проверка архива прошла. Распакуй его в новый каталог.
 
@@ -59,7 +59,7 @@ bin/drengi open
 
 `setup` соберёт приложение и создаст первый бюджет. `open` откроет в браузере личный файл входа. Адрес приложения по умолчанию — `http://127.0.0.1:43187/`. Можно [ввести первую покупку](/ru/docs/start/) или [перенести старый бюджет](/ru/docs/drebedengi/).
 
-> Файл `~/.local/share/drengi/Drengi.html` открывает твой аккаунт даже после установки пароля. Храни его как ключ. Тот, кто может войти под твоим именем в систему или управлять Docker, сможет прочитать данные.
+> Файл `~/.local/share/drengi/Drengi.html` открывает твой аккаунт даже после установки пароля. С [двухфакторной защитой](/ru/docs/account/#otp) файл открывает форму входа. Храни его как ключ. Тот, кто может войти под твоим именем в систему или управлять Docker, сможет прочитать данные.
 
 Данные лежат в томе `drengi_ledger`. Для остановки выполни `bin/drengi stop`. Чтобы вернуться, выполни `bin/drengi start`, затем `bin/drengi open`.
 
