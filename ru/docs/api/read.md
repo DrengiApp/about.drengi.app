@@ -45,14 +45,16 @@ jq '{member, role, key, permissions, budgets}' <<< "$root"
 ```bash
 book_url=$(jq -er '.links.budget' <<< "$root")
 book=$(drengi_api "$book_url")
-jq '{id, login, name, mainAsset, timezone, links, actions}' <<< "$book"
+jq '{id, name, mainAsset, timezone, links, actions}' <<< "$book"
 
 drengi_link() {
   jq -er --arg name "$1" '.links[$name]' <<< "$book"
 }
 ```
 
-Поле `id` — постоянный идентификатор бюджета. Поле `login` — его [короткий адрес](/ru/docs/budget/#login) или `null`, если логин ещё не выбран. Например, при логине `family` в ссылках будет `/api/v1/budgets/family`. Адреса с постоянным ID и любым прежним логином тоже работают.
+В 0.5.0 в корне API, списке бюджетов и карточке бюджета поле `id` содержит [текущий ID бюджета](/ru/docs/budget/#login). Администратор может его изменить. Поле `login` убрали.
+
+Например, после смены `studio` на `workshop` запрос к `/api/v1/budgets/studio` вернёт `"id": "workshop"`. В `links`, `actions` и заголовке `Location` появится новый ID. Старые адреса продолжают работать для чтения и записи без перенаправления. Ключи и их права сохраняются.
 
 Иди по `links` из ответа. Сервер оставляет в нём ссылки, доступные этому ключу. В `actions` — методы и адреса для [записи](/ru/docs/api/write/).
 
@@ -64,6 +66,8 @@ drengi_link() {
 | `balances`, `rates` | Остатки и курсы |
 | `summary`, `transactions`, `authors` | Сводка по валютам, операции целиком и авторы |
 | `changes`, `updates` | История изменений с начала или с текущей ревизии |
+
+Сводка API включает и [исключительные операции](/ru/docs/ui/reports/#exceptional). Для сравнения с интерфейсом включи их в отчёте.
 
 ## Остатки и выписка за март {#statement}
 

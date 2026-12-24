@@ -37,7 +37,7 @@ Compose поднимает три службы. PHP, Node и PostgreSQL на с�
 
 ## Скачать и проверить архив {#download}
 
-В [выпуске 0.4.0 на GitHub](https://github.com/DrengiApp/drengi/releases/tag/v0.4.0) открой **Assets**. Скачай [архив приложения](https://github.com/DrengiApp/drengi/releases/download/v0.4.0/drengi-server-0.4.0.tar.gz) и [файл SHA256SUMS](https://github.com/DrengiApp/drengi/releases/download/v0.4.0/SHA256SUMS). Положи их рядом в пустой каталог и перейди в него.
+В [выпуске 0.5.0 на GitHub](https://github.com/DrengiApp/drengi/releases/tag/v0.5.0) открой **Assets**. Скачай [архив приложения](https://github.com/DrengiApp/drengi/releases/download/v0.5.0/drengi-server-0.5.0.tar.gz) и [файл SHA256SUMS](https://github.com/DrengiApp/drengi/releases/download/v0.5.0/SHA256SUMS). Положи их рядом в пустой каталог и перейди в него.
 
 В Linux выполни `sha256sum -c SHA256SUMS`, в macOS — `shasum -a 256 -c SHA256SUMS`. Убедись, что проверка архива прошла. Распакуй его в новый каталог.
 
