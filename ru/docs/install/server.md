@@ -33,6 +33,25 @@ location / {
 
 Для [API](/ru/docs/api/) пропускай `GET`, `HEAD`, `POST`, `PATCH` и `DELETE`. Сохрани заголовки `Authorization`, `Idempotency-Key` и `If-Match` в запросе и `ETag` в ответе. Исключи из журналов эти заголовки, `Cookie`, `Set-Cookie`, тела запросов и строку параметров. В параметрах могут оказаться текст операции и одноразовые данные возврата из Telegram.
 
+## Как пропустить MCP и OAuth через прокси {#mcp}
+
+Для [подключения ассистента](/ru/docs/mcp/) отдельная служба не нужна. Если ограничиваешь пути или методы, проверь следующие запросы.
+
+- `POST /mcp/{budget}` с заголовками `Authorization`, `Origin`, `Accept`, `Content-Type`, `MCP-Protocol-Version`, `Mcp-Method` и `Mcp-Name`. Вместо `{budget}` используй ID бюджета.
+- `GET` для `/.well-known/oauth-protected-resource/mcp/{budget}`, `/.well-known/oauth-authorization-server` и `/oauth/authorize`.
+- `POST` для `/oauth/register`, `/oauth/token` и `/oauth/revoke`.
+
+Сохраняй `WWW-Authenticate` в ответах HTTP 401. Исключи из журналов параметры адресов, заголовок `Location`, тела запросов и ответов.
+
+После установки или обновления проверь оба адреса с другого устройства. Подставь свой домен и ID бюджета вместо `studio`. Ключ для этой проверки не нужен.
+
+```sh
+curl -i https://drengi.example.com/.well-known/oauth-authorization-server
+curl -i -X POST https://drengi.example.com/mcp/studio
+```
+
+Первый запрос должен вернуть HTTP 200 и адрес установки в поле `issuer`. Второй — HTTP 401 и адрес метаданных в `WWW-Authenticate`.
+
 ## Установка {#install}
 
 ```sh
