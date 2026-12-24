@@ -9,6 +9,10 @@ redirect_from: /ru/api/catalog/
 
 Для справочников хватит [ключа с чтением уровня `catalog`](/ru/docs/api/#scope). Создание, правка и удаление включаются по отдельности. Для каждого изменения отправляй новый UUID в `Idempotency-Key`. Для `POST` и `PATCH` нужен заголовок `Content-Type: application/json`. Если [ответ не пришёл](/ru/docs/api/write/#retry), сохрани прежний UUID и остальные параметры запроса.
 
+## Как найти статьи по умолчанию {#defaults}
+
+В списках `categories` и `sources` первыми идут [статьи по умолчанию](/ru/docs/ui/catalog/#defaults). Ищи их по признаку `isDefault: true`, для фильтров и [записи операций](/ru/docs/api/write/#lines) используй `id`. Названия могут меняться. Эти статьи можно только переименовать.
+
 ## Создать {#create}
 
 В [ответе на запрос бюджета](/ru/docs/api/read/#links) найди `actions`. У ключа с правом `catalog:create` там будут адреса для `POST`.
