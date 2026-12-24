@@ -31,7 +31,7 @@ description: "Как владельцу установки посмотреть 
 По умолчанию вход через Telegram выключен. Для него нужен один бот на всю установку. Разреши контейнеру `app` исходящий HTTPS к `api.telegram.org` и `oauth.telegram.org`. Проверь время сервера. Исключи параметры адреса возврата из журналов прокси.
 
 1. В [BotFather](https://t.me/BotFather) выбери бота или создай его командой `/newbot`. В Дреньгах открой **«Управление установкой → Telegram-бот»**, вставь токен и нажми **«Проверить токен»**. Сверь имя бота и Client ID.
-2. Отметь **«Вход через Telegram»**. В BotFather открой Login Widget для этого бота и внеси в Allowed URLs оба адреса с экрана Дренег. Для установки на `https://drengi.example.com` добавь сам этот адрес и `https://drengi.example.com/auth/telegram`. В Advanced оставь алгоритм RS256.
+2. Отметь **«Вход через Telegram»**. В BotFather открой **Login Widget → Redirect URIs** для этого бота. Нажми **Add a Redirect URI** и вставь адрес возврата из Дренег целиком, например `https://drengi.example.com/auth/telegram`. Для Дренег заполнять Trusted Origins не нужно. В Advanced оставь RS256.
 3. Вставь Client Secret из BotFather в Дреньги и нажми **«Сохранить настройки»**. При сохранении проверяется токен. Client Secret проверяется при входе.
 4. [Подключи Telegram к своему аккаунту](/ru/docs/account/#telegram). Проверь вход в другом браузере, прежде чем открывать регистрацию.
 
