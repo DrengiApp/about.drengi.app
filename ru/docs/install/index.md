@@ -25,19 +25,20 @@ docker compose up --help | grep -- --wait
 
 ## Что где работает {#architecture}
 
-Compose поднимает три службы. PHP, Node и PostgreSQL на сам компьютер ставить не потребуется.
+По умолчанию Compose запускает четыре службы. PHP, Node и PostgreSQL на сам компьютер ставить не потребуется.
 
 | Служба | Задача |
 |---|---|
 | `app` | Отдаёт интерфейс на Vue 3 и TypeScript. Обрабатывает запросы в PHP 8.5 на Symfony 7.4 и работает с базой через Doctrine DBAL |
 | `db` | PostgreSQL 18. Держит все бюджеты установки в томе Docker. Приложение обращается к базе через Unix-сокет. Сетевого порта у базы нет |
 | `rates` | Загружает публичные курсы для нужных инструментов. Поставщики получают коды и периоды запросов. Счета и операции остаются в базе |
+| `telegram` | Ждёт, пока владелец [включит чат](/ru/docs/install/owner/#chat). Получает сообщения бота и отправляет ответы. [Как отключить службу](/ru/docs/install/maintenance/#telegram) |
 
 Браузер обращается к приложению. На компьютере — напрямую через `127.0.0.1`. На сервере — через HTTPS и обратный прокси. Отчёты берут курсы из местной базы. [Как отключить загрузчик](/ru/docs/install/maintenance/#rates).
 
 ## Скачать и проверить архив {#download}
 
-В [выпуске 0.5.0 на GitHub](https://github.com/DrengiApp/drengi/releases/tag/v0.5.0) открой **Assets**. Скачай [архив приложения](https://github.com/DrengiApp/drengi/releases/download/v0.5.0/drengi-server-0.5.0.tar.gz) и [файл SHA256SUMS](https://github.com/DrengiApp/drengi/releases/download/v0.5.0/SHA256SUMS). Положи их рядом в пустой каталог и перейди в него.
+В [выпуске 0.6.0 на GitHub](https://github.com/DrengiApp/drengi/releases/tag/v0.6.0) открой **Assets**. Скачай [архив приложения](https://github.com/DrengiApp/drengi/releases/download/v0.6.0/drengi-server-0.6.0.tar.gz) и [файл SHA256SUMS](https://github.com/DrengiApp/drengi/releases/download/v0.6.0/SHA256SUMS). Положи их рядом в пустой каталог и перейди в него.
 
 В Linux выполни `sha256sum -c SHA256SUMS`, в macOS — `shasum -a 256 -c SHA256SUMS`. Убедись, что проверка архива прошла. Распакуй его в новый каталог.
 

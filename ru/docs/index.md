@@ -17,11 +17,12 @@ description: "Как вести свой бюджет в Дреньгах, пе�
 
 ## Каждый день {#daily}
 
+- [Как записать покупку голосом или кнопками в личном чате Telegram](/ru/docs/telegram/)
 - [Как разнести один чек по трём категориям](/ru/docs/operations/#split)
 - [Как записать комиссию банкомата](/ru/docs/operations/#atm)
 - [Как учесть долг и его возврат](/ru/docs/operations/#debt)
 - [Как отделить разовые расходы и доходы в отчётах](/ru/docs/ui/reports/#exceptional)
-- [Как загрузить банковскую выписку и отсеять дубли](/ru/docs/import/)
+- [Как загрузить выписку, проверить часовой пояс и отсеять дубли](/ru/docs/import/)
 - [Как скачать журнал, выписку, остатки и отчёт в Excel, ODS или CSV](/ru/docs/ui/export/)
 - [Остаток не сходится. Где искать разницу?](/ru/docs/check/)
 
@@ -31,8 +32,8 @@ description: "Как вести свой бюджет в Дреньгах, пе�
 
 ## Управление и API {#roles}
 
-**Администратору бюджета** — [ID и адрес бюджета](/ru/docs/budget/#login), [участники и права](/ru/docs/budget/), [резервные копии и восстановление](/ru/docs/budget/backup/).
+**Администратору бюджета** — [ID и адрес бюджета](/ru/docs/budget/#login), [участники и права](/ru/docs/budget/), [свой ключ для нейросети](/ru/docs/budget/#ai), [резервные копии и восстановление](/ru/docs/budget/backup/).
 
-**Администратору установки** — [требования и запуск](/ru/docs/install/), [сервер и HTTPS](/ru/docs/install/server/), [права пользователей](/ru/docs/install/owner/#rights), [регистрация и вход через Telegram](/ru/docs/install/owner/), [копии всей базы и обновления](/ru/docs/install/maintenance/).
+**Администратору установки** — [требования и запуск](/ru/docs/install/), [сервер и HTTPS](/ru/docs/install/server/), [права пользователей](/ru/docs/install/owner/#rights), [приглашения без бюджета](/ru/docs/install/owner/#invitations), [вход и чат в Telegram](/ru/docs/install/owner/#telegram), [нейросеть](/ru/docs/install/owner/#ai), [копии всей базы и обновления](/ru/docs/install/maintenance/).
 
 **Разработчику** — [ключи API](/ru/docs/api/), [чтение и синхронизация](/ru/docs/api/read/), [запись операций](/ru/docs/api/write/) и [работа со справочниками](/ru/docs/api/catalog/).
