@@ -31,7 +31,7 @@ redirect_from: /ru/api/write/
 }
 ```
 
-В примере 09:15 в Берлине соответствует 08:15 UTC. Если город неизвестен, [выбери подходящий формат времени](#timezone). Для [PHP SDK 0.1.0](#sdk) есть отдельный пример.
+В примере 09:15 в Берлине соответствует 08:15 UTC. Если город неизвестен, [выбери подходящий формат времени](#timezone). Для [PHP SDK 0.2.0](#sdk) есть отдельный пример.
 
 Сгенерируй UUID **один раз на покупку**. Для команды ниже понадобится `uuidgen`. В своей программе сохрани его вместе с запросом до отправки. В примере UUID остаётся в переменной Bash и выводится на экран.
 
@@ -84,20 +84,18 @@ drengi_api "$book_url/requests/$request_id"
 
 ### PHP SDK {#sdk}
 
-В [PHP SDK 0.1.0](https://github.com/DrengiApp/drengi-php-sdk/tree/v0.1.0) метод `createExpense()` передаёт числовое смещение без имени пояса. Дреньги 0.9.3 сохранят часы и смещение. На сервере 0.9.2 такой запрос вернёт `422`. Если известен момент UTC, используй `create()` со строкой, которая заканчивается на `Z`.
+В [PHP SDK 0.2.0](https://github.com/DrengiApp/drengi-php-sdk/tree/v0.2.0) метод `createExpense()` передаёт город и смещение из `DateTimeInterface`. Для этого задай пояс явно, например `new DateTimeImmutable('2026-03-01 09:15:00', new DateTimeZone('Europe/Berlin'))`. Если в дате указано только смещение, Дреньги 0.9.3 и новее сохранят его без имени пояса.
 
-Для примера нужны подключённый клиент `$client` и файл `expense.json` из [первого примера](#create). Выбери один способ отправки, чтобы не записать расход дважды. До отправки через PHP вызови `Client::requestId()` и сохрани результат в `$requestId`.
+Методы `create()` и `update()` принимают аргумент `timezone`. Для примера подключи клиент `$client` и возьми файл `expense.json` из [первого примера](#create). Выбери один способ отправки, чтобы не записать расход дважды. До отправки вызови `Client::requestId()` и сохрани результат в `$requestId`.
 
 ```php
 $expense = json_decode(file_get_contents('expense.json'), true, flags: JSON_THROW_ON_ERROR);
-$lines = $expense['lines'];
-$lines[0]['occurredAt'] = '2026-03-01T08:15:00Z';
-$receipt = $client->transactions()->create($lines, $requestId);
+$receipt = $client->transactions()->create(
+    $expense['lines'], $requestId, timezone: $expense['timezone'],
+);
 ```
 
-Время запишется как 08:15 UTC.
-
-Если используешь SDK 0.1.0 и нужно сохранить именно имя пояса, передай `timezone` через [прямой запрос к API](#create).
+Запишется 09:15 по Берлину, то есть 08:15 UTC. В SDK 0.1.0 аргумента `timezone` ещё нет. Чтобы сохранить имя пояса, обнови пакет командой `composer require 'drengi/php-sdk:^0.2'` или [отправь запрос к API напрямую](#create).
 
 ## Другие операции {#lines}
 

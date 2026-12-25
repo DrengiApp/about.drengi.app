@@ -15,6 +15,15 @@ redirect_from: /ru/api/catalog/
 
 Чтобы сразу получить иконку, добавь `?icon=url` или `?icon=data` к `GET /api/v1/budgets/{budget}/accounts` или `GET /api/v1/budgets/{budget}/accounts/{id}`. Вместо `iconId` придёт `icon` с [полями иконки](#icons) или `null`.
 
+В [PHP SDK 0.2.0](https://github.com/DrengiApp/drengi-php-sdk/tree/v0.2.0) получить счета с иконками можно за один запрос к справочнику. Для публичных ссылок замени `'data'` на `'url'`.
+
+```php
+foreach ($client->accounts(icon: 'data')->list() as $account) {
+    $description = $account['description'];
+    $src = $account['icon']['url'] ?? null;
+}
+```
+
 ## Как получить иконки {#icons}
 
 Для чтения галереи, метаданных и получения ссылок нужно право `catalog:read` в этом бюджете.
