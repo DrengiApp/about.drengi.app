@@ -7,7 +7,7 @@ description: "Создание, правка и удаление элемент�
 redirect_from: /ru/api/catalog/
 ---
 
-Для справочников хватит [ключа с чтением уровня `catalog`](/ru/docs/api/#scope). Создание, правка и удаление включаются по отдельности. Для каждого изменения отправляй новый UUID в `Idempotency-Key`. Для `POST` и `PATCH` передай `Content-Type: application/json`. Для загрузки иконки в следующей версии также подойдёт `multipart/form-data`. Если [ответ не пришёл](/ru/docs/api/write/#retry), сохрани прежний UUID и остальные параметры запроса.
+Для справочников хватит [ключа с чтением уровня `catalog`](/ru/docs/api/#scope). Создание, правка и удаление включаются по отдельности. Для каждого изменения отправляй новый UUID в `Idempotency-Key`. Для `POST` и `PATCH` передай `Content-Type: application/json`. Для загрузки иконки также подходит `multipart/form-data`. Если [ответ не пришёл](/ru/docs/api/write/#retry), сохрани прежний UUID и остальные параметры запроса.
 
 ## Описания и иконки счетов {#accounts}
 
@@ -40,7 +40,7 @@ foreach ($client->accounts(icon: 'data')->list() as $account) {
 
 ## Как загрузить и заменить иконку {#icon-writes}
 
-**В следующей версии** на галерею распространятся обычные [права записи в справочники](/ru/docs/api/#scope), в том числе у ранее выданных ключей.
+**С версии 0.9.7** на галерею распространяются обычные [права записи в справочники](/ru/docs/api/#scope), в том числе у ранее выданных ключей.
 
 **Загрузить.** С правом `catalog:create` отправь `POST` по `actions.createIcon.href`. Подойдут PNG, JPEG или WebP до 5 МиБ и 16 Мп. Дреньги впишут изображение в прозрачный квадрат 64 × 64 и сохранят PNG без метаданных.
 
@@ -87,7 +87,7 @@ drengi_api "$create_url" --header "Idempotency-Key: $request_id" --form file=@ic
 | Что добавляем | Действие |
 |---|---|
 | Счёт или папку | `createAccount` |
-| [Иконку в следующей версии](#icon-writes) | `createIcon` |
+| [Иконку](#icon-writes) | `createIcon` |
 | Валюту | `createAsset` |
 | Категорию расходов | `createCategory` |
 | Источник доходов | `createSource` |
