@@ -116,6 +116,8 @@ drengi_api "$(drengi_link transactions)?$period&recordedZone=archive&timeDetails
 | `recordedOffset` | Смещение на дату операции или `null`, если разница выходит за пределы ±14 часов |
 | `calculatedOffset` | `true`, если смещение вычислено по архивным часам и UTC |
 
+У записи с явным смещением без города поле `recordedZone` равно `null`, в `recordedOffset` хранится точное смещение, а `calculatedOffset` равно `false`. Найти такую запись можно через `recordedZone=unnamed`.
+
 На первой странице `timeCounts` показывает число операций по поясам и смещениям. Для исправления времени [подготовь предпросмотр](/ru/docs/api/write/#time).
 
 ## Страницы и изменения {#sync}
