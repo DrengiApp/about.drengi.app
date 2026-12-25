@@ -9,6 +9,15 @@ redirect_from: /ru/api/catalog/
 
 Для справочников хватит [ключа с чтением уровня `catalog`](/ru/docs/api/#scope). Создание, правка и удаление включаются по отдельности. Для каждого изменения отправляй новый UUID в `Idempotency-Key`. Для `POST` и `PATCH` нужен заголовок `Content-Type: application/json`. Если [ответ не пришёл](/ru/docs/api/write/#retry), сохрани прежний UUID и остальные параметры запроса.
 
+## Описания и иконки счетов {#accounts}
+
+С правом `catalog:read` открой `links.accounts` из [карточки бюджета](/ru/docs/api/read/#links). В списке и в карточке каждого счёта и папки есть `description` и `iconId`. Без описания вернётся `""`. Если иконку не назначили, `iconId` равен `null`. Иначе `links.icon` ведёт на карточку иконки в API. Чтобы открыть её, нужен ключ с правом `catalog:read` в этом бюджете. Публичного адреса у PNG нет.
+
+- `GET /api/v1/budgets/{budget}/icons` по `links.icons` вернёт всю галерею, включая свободные иконки. В `items` у каждой есть `id`, `links.self` и время добавления `createdAt` в UTC. Если время неизвестно, там `null`.
+- `GET /api/v1/budgets/{budget}/icons/{id}` по `links.self` или `links.icon` вернёт JSON с теми же полями, `mimeType` со значением `image/png` и картинкой в поле `png` в кодировке Base64 без префикса `data:`.
+
+Для загрузки, назначения и удаления иконок открой [галерею в Дреньгах](/ru/docs/ui/catalog/#icons).
+
 ## Как найти статьи по умолчанию {#defaults}
 
 В списках `categories` и `sources` первыми идут [статьи по умолчанию](/ru/docs/ui/catalog/#defaults). Ищи их по признаку `isDefault: true`, для фильтров и [записи операций](/ru/docs/api/write/#lines) используй `id`. Названия могут меняться. Эти статьи можно только переименовать.
@@ -33,6 +42,12 @@ redirect_from: /ru/api/catalog/
 
 В ответе HTTP 201 получишь `resourceId`. Его уже можно передать как `categoryId` при [записи расхода](/ru/docs/api/write/#create).
 
+При создании счёта или папки по `actions.createAccount.href` можно передать `description`. Это обычный текст до 10 000 символов, включая переносы строк.
+
+```json
+{"name":"Карта","description":"Для поездок"}
+```
+
 ## Изменить {#edit}
 
 Получи карточку новой категории по `links.resource` из ответа. У ключа с правом `catalog:update` в карточке есть `actions.update`. Для переименования отправь `PATCH` по `actions.update.href`. В `expectedVersion` подставь текущую `version` карточки.
@@ -42,6 +57,8 @@ redirect_from: /ru/api/catalog/
 ```
 
 Родитель останется прежним. Для переноса в корень добавь `"parentId":null`.
+
+Чтобы очистить описание счёта или папки, отправь на адрес правки этой карточки `{"expectedVersion":"45","description":""}`, подставив её версию. Если пропустить `description`, текст сохранится.
 
 Версия общая для всех справочников бюджета. Пока ты меняешь название категории, кто-то может добавить счёт. При `409 version_conflict` перечитай карточку и проверь, нужна ли ещё правка.
 
