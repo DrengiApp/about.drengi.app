@@ -37,7 +37,7 @@ location / {
 
 Для [подключения ассистента](/ru/docs/mcp/) отдельная служба не нужна. Если ограничиваешь пути или методы, проверь следующие запросы.
 
-- `POST /mcp/{budget}` с заголовками `Authorization`, `Origin`, `Accept`, `Content-Type`, `MCP-Protocol-Version`, `Mcp-Method` и `Mcp-Name`. Вместо `{budget}` используй ID бюджета.
+- `POST /mcp/{budget}` с заголовками `Authorization`, `Origin`, `Accept`, `Content-Type`, `MCP-Protocol-Version`, `Mcp-Method` и `Mcp-Name`. Вместо `{budget}` используй ID бюджета. Если для этого пути задан отдельный лимит, разреши до 8 МиБ на запрос для [загрузки иконок](/ru/docs/mcp/#icons) в Base64.
 - `GET` для `/.well-known/oauth-protected-resource/mcp/{budget}`, `/.well-known/oauth-authorization-server` и `/oauth/authorize`.
 - `POST` для `/oauth/register`, `/oauth/token` и `/oauth/revoke`.
 
