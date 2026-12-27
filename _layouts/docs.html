@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>{{ page.title | escape }} · Дреньги</title>
+  <title>{{ page.title | escape }} · {{ ui.brand }}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -16,8 +16,8 @@
   <a class="skip" href="#main">{{ ui.skip }}</a>
   <header>
     <div class="bar">
-      <a class="brand" href="/{{ page.lang }}/"><img src="/mark.svg" alt="" width="32" height="32">Дреньги</a>
-      <a class="home" href="/{{ page.lang }}/docs/">{{ ui.docs }}</a>
+      <a class="brand" href="{{ ui.home_url }}"><img src="/mark.svg" alt="" width="32" height="32">{{ ui.brand }}</a>
+      <a class="home" href="{{ ui.docs_url }}">{{ ui.docs }}</a>
       <a class="version" href="https://github.com/DrengiApp/drengi/releases/latest">{{ ui.download }} ↗</a>
     </div>
   </header>

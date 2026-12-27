@@ -41,4 +41,4 @@ description: "Как вести свой бюджет в Дреньгах, пе�
 
 **Администратору установки** — [требования и запуск](/ru/docs/install/), [сервер и HTTPS](/ru/docs/install/server/), [права пользователей](/ru/docs/install/owner/#rights), [приглашения без бюджета](/ru/docs/install/owner/#invitations), [вход и чат в Telegram](/ru/docs/install/owner/#telegram), [нейросеть](/ru/docs/install/owner/#ai), [копии всей базы и обновления](/ru/docs/install/maintenance/).
 
-**Разработчику** — [ключи API](/ru/docs/api/), [чтение и синхронизация](/ru/docs/api/read/), [запись операций](/ru/docs/api/write/) и [работа со справочниками](/ru/docs/api/catalog/).
+**Разработчику** — [ключи API](/ru/docs/api/), [чтение и синхронизация](/ru/docs/api/read/), [запись операций](/ru/docs/api/write/), [работа со справочниками](/ru/docs/api/catalog/) и [протокол взаиморасчётов](/ru/docs/settlements/v1/).
