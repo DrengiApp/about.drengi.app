@@ -109,6 +109,8 @@ drengi_api "$create_url" --header "Idempotency-Key: $request_id" --form file=@ic
 
 ## Изменить {#edit}
 
+В `PATCH` для счёта можно передать новое `name` длиной до 64 символов вместе с `expectedVersion`. При переименовании допустимо совпадение с другим счётом в той же папке. Используй ID для выбора счёта. Название и путь могут совпадать целиком.
+
 Получи карточку новой категории по `links.resource` из ответа. У ключа с правом `catalog:update` в карточке есть `actions.update`. Для переименования отправь `PATCH` по `actions.update.href`. В `expectedVersion` подставь текущую `version` карточки.
 
 ```json
