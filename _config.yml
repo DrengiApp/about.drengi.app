@@ -16,3 +16,8 @@ defaults:
     values:
       layout: docs
       lang: ru
+  - scope:
+      path: en/docs
+    values:
+      layout: docs
+      lang: en
