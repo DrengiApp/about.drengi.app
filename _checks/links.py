@@ -1,5 +1,8 @@
 """Run python3 _checks/links.py [output] after jekyll build."""
 
+import json
+import re
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from sys import argv
@@ -63,4 +66,16 @@ while pending:
 
 unreachable = pages.keys() - seen - redirects.keys()
 assert not unreachable, ("unreachable", unreachable)
+# Examples in both translations must be messages tested by the application.
+cases = json.loads((root / "protocol/settlements/v2.json").read_text(encoding="utf-8"))
+messages = list(cases["samples"].values())
+for step in cases["dialogue"]:
+    messages.extend([step["request"], step["response"]])
+for lang in ("ru", "en"):
+    page = (root / lang / "docs/settlements/v2/index.html").read_text(encoding="utf-8")
+    blocks = re.findall(r'<pre><code class="language-json">(.*?)</code></pre>', page, re.S)
+    assert blocks, (lang, "missing example messages")
+    for block in blocks:
+        assert json.loads(unescape(block)) in messages, (lang, "untested protocol example", block)
+
 print(f"OK: {len(seen)} pages, {len(redirects)} redirects, internal links and fragment IDs")
