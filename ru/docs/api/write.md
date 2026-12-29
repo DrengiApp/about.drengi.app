@@ -260,6 +260,7 @@ $receipt = $client->transactions()->create(
 | 401 `invalid_token` | Ключ действует и выпущен для этого бюджета? |
 | 403 `insufficient_scope` | Есть ли нужное право в `permissions`? |
 | 409 `idempotency_conflict` | Чем исходный запрос с этим UUID отличается от повтора? |
+| 409 `resource_limit` | Исчерпан [лимит хостинга](/ru/docs/budget/#limits). Покажи пользователю сообщение из ответа. Запрос не применён |
 | 409 `version_conflict` | Перечитай запись. Сравни, что успели изменить, прежде чем повторять правку |
 | 409 `account_reconciled`, `asset_not_allowed` | Проверь [сверку](/ru/docs/check/#close) и разрешённые валюты всех счетов, включая комиссию |
 | 422 `invalid_parameter` | Сверь поля, знак и точность суммы со схемой `/api/v1/openapi.json` |
