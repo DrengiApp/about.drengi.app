@@ -31,6 +31,8 @@ location / {
 
 Прокси [задаёт адрес клиента и протокол](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_set_header). Оставь `Origin` от браузера. [Лимит запроса](https://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size) в 72 МиБ оставляет место для настроек импорта сверх 64 МиБ самого файла.
 
+При передаче сжатых данных сохрани заголовки `Accept-Encoding`, `Content-Encoding` и `Vary`. Оставь выбор ответов для сжатия самому приложению. Не включай gzip сразу для всех JSON-ответов на прокси. Среди них есть ответы с ключами и кодами восстановления.
+
 Для [API](/ru/docs/api/) пропускай `GET`, `HEAD`, `POST`, `PATCH` и `DELETE`. Сохрани заголовки `Authorization`, `Idempotency-Key` и `If-Match` в запросе и `ETag` в ответе. Исключи из журналов эти заголовки, `Cookie`, `Set-Cookie`, тела запросов и строку параметров. В параметрах могут оказаться текст операции и одноразовые данные возврата из Telegram.
 
 ## Как пропустить MCP и OAuth через прокси {#mcp}
