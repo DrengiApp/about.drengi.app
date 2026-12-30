@@ -39,7 +39,7 @@ docker compose up --help | grep -- --wait
 
 ## Скачать и проверить архив {#download}
 
-В [выпуске 0.16.0 на GitHub](https://github.com/DrengiApp/drengi/releases/tag/v0.16.0) открой **Assets**. Скачай [архив приложения](https://github.com/DrengiApp/drengi/releases/download/v0.16.0/drengi-server-0.16.0.tar.gz) и [файл SHA256SUMS](https://github.com/DrengiApp/drengi/releases/download/v0.16.0/SHA256SUMS). Положи их рядом в пустой каталог и перейди в него.
+В [выпуске 0.17.0 на GitHub](https://github.com/DrengiApp/drengi/releases/tag/v0.17.0) открой **Assets**. Скачай [архив приложения](https://github.com/DrengiApp/drengi/releases/download/v0.17.0/drengi-server-0.17.0.tar.gz) и [файл SHA256SUMS](https://github.com/DrengiApp/drengi/releases/download/v0.17.0/SHA256SUMS). Положи их рядом в пустой каталог и перейди в него.
 
 В Linux выполни `sha256sum -c SHA256SUMS`, в macOS — `shasum -a 256 -c SHA256SUMS`. Убедись, что проверка архива прошла. Распакуй его в новый каталог.
 
@@ -74,4 +74,4 @@ bin/drengi sandbox open
 
 У этой установки порт `43189`, каталог `~/.local/share/drengi-clean` и том `drengi-clean_ledger`. Для её остановки, обновления и резервного копирования оставляй слово `sandbox` в команде. Если в `.env` стоит `COMPOSE_PROJECT_NAME=drengi-clean`, команды без префикса тоже работают с тестовой установкой.
 
-В следующей версии после успешного запуска приложения команда `bin/drengi sandbox update` удалит старые образы песочницы без тега или с единственным тегом вида `drengi-clean:X.Y.Z`. Если образ нужен хотя бы одному контейнеру, даже остановленному, он сохранится. Чтобы оставить сборку для сравнения, перед обновлением [дай ей дополнительный тег](/ru/docs/install/maintenance/#sandbox-images).
+После успешного запуска приложения команда `bin/drengi sandbox update` удаляет старые образы песочницы без тега или с единственным тегом вида `drengi-clean:X.Y.Z`. Если образ нужен хотя бы одному контейнеру, даже остановленному, он сохранится. Чтобы оставить сборку для сравнения, перед обновлением [дай ей дополнительный тег](/ru/docs/install/maintenance/#sandbox-images).
