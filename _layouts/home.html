@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Дреньги — личный и совместный учёт денег</title>
-  <meta name="description" content="Веди бюджет сам, с семьёй или командой. Дреньги хранят данные на твоём компьютере или сервере. Открытый код, импорт из Дребеденег, часовые пояса, чеки в Telegram и ассистенты через MCP.">
+  <title>Дреньги — учёт денег для себя, семьи и небольшого бизнеса</title>
+  <meta name="description" content="Как понять, сколько уходит на жизнь, вести бюджет вдвоём и сверять кассу с банком. Попробуй Дреньги в облаке или установи у себя.">
   <link rel="canonical" href="{{ '/ru/' | absolute_url }}">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   {% if page.url == '/ru/' %}
@@ -40,11 +40,8 @@
       max-inline-size: 71rem;
       margin: auto;
       padding-inline: 6%;
-      min-block-size: 100dvh;
-      display: grid;
-      grid-template-rows: auto 1fr;
     }
-    header, .brand, .links, a {
+    header, .brand, .links, nav, a {
       display: flex;
       align-items: center;
       gap: .65rem;
@@ -56,12 +53,13 @@
     }
     .brand { font-size: 1.65rem; font-weight: 700; letter-spacing: -.035em }
     header a { min-block-size: 2.5rem; color: var(--muted); font-size: .95rem; gap: .35rem }
-    main {
+    nav { gap: 1.25rem }
+    .intro {
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
       align-items: center;
       gap: 2%;
-      padding-block: 2rem max(4rem, 13dvh);
+      padding-block: 2rem clamp(2rem, 6dvh, 5rem);
     }
     h1 {
       margin: 0;
@@ -71,7 +69,7 @@
       letter-spacing: -.035em;
     }
     h1 span { display: block; color: var(--mint) }
-    p {
+    .intro p {
       max-inline-size: 38ch;
       margin-block: 1.5rem 2rem;
       font-size: clamp(1.05rem, .8rem + .55vw, 1.25rem);
@@ -85,7 +83,7 @@
       font-weight: 650;
       text-decoration: none;
     }
-    .docs {
+    .try {
       background: var(--mint);
       color: var(--button-ink);
       padding-inline: 1.45rem;
@@ -94,23 +92,37 @@
     a:hover { text-decoration: underline; text-underline-offset: .25em }
     a:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px }
     .wallet { width: 100%; height: auto }
+    .stories { padding-block: 1rem 3.5rem }
+    .stories h2 { font-size: 1.65rem; letter-spacing: -.025em }
+    .stories ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .stories li { border-top: 1px solid var(--muted); padding-block-start: .9rem }
+    .stories a { display: inline; color: var(--mint); font-size: 1.2rem }
+    .stories p { margin: .5rem 0 0; color: var(--muted); text-wrap: pretty }
     @media (max-width: 53rem) {
-      main { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 3dvh 1rem }
+      .intro, .stories ul { grid-template-columns: minmax(0, 1fr); gap: 1rem }
+      .intro { padding-block: 3dvh 1rem }
       h1 { font-size: clamp(2.1rem, 1rem + 7.3vw, 4.6rem) }
-      p { margin-block: 1.2rem 1.5rem }
+      .intro p { margin-block: 1.2rem 1.5rem }
       .wallet { max-inline-size: min(25rem, 40dvh); justify-self: center }
     }
     @media (max-width: 26rem) {
       .brand { font-size: 1.35rem; gap: .45rem }
       .links { gap: .5rem 1rem; font-size: .95rem }
-      .docs { padding-inline: 1rem }
+      nav { gap: .8rem }
+      .try { padding-inline: 1rem }
     }
     @media (max-width: 22rem) {
       header { padding-block: 1rem }
       .wallet { max-inline-size: 34dvh }
     }
     @media (forced-colors: active) {
-      .docs { outline: 1px solid LinkText }
+      .try { outline: 1px solid LinkText }
       a:focus-visible { outline: 3px solid Highlight }
     }
   </style>
@@ -118,27 +130,52 @@
 <body>
   <header>
     <div class="brand"><img src="/mark.svg" alt="" width="38" height="38">Дреньги</div>
-    <a href="https://github.com/DrengiApp/drengi">Код на GitHub
-      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 14 14 4M5 4h9v9"/>
-      </svg>
-    </a>
+    <nav aria-label="О проекте">
+      <a href="/ru/docs/">Справка</a>
+      <a href="https://github.com/DrengiApp/drengi">GitHub
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 14 14 4M5 4h9v9"/>
+        </svg>
+      </a>
+    </nav>
   </header>
   <main>
-    <div>
-      <h1>Свой бюджет. <span>Свои данные.</span></h1>
-      <p>Веди учёт сам, с семьёй или командой. Храни записи на своём компьютере или сервере. Выбери общий часовой пояс, чтобы день в отчётах у всех заканчивался одновременно. В поездке отправь фото чека в Telegram, а дома попроси ассистента через MCP посчитать расходы за отпуск.</p>
-      <div class="links">
-        <a class="docs" href="/ru/docs/">Документация
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 10h14m-6-6 6 6-6 6"/>
-          </svg>
-        </a>
-        <a href="/ru/docs/install/">Установка</a>
-        <a href="https://github.com/DrengiApp/drengi/releases/tag/v0.19.0">Скачать 0.19.0</a>
+    <div class="intro">
+      <div>
+        <h1>Куда ушли <span>деньги?</span></h1>
+        <p>За квартиру заплатили с одной карты, за продукты — с другой, а на рынке вообще наличными. В Дреньгах видно всё вместе. Можно вести личный или семейный бюджет, можно следить за кассой кофейни.</p>
+        <div class="links">
+          <a class="try" href="https://drengi.app/">Попробовать в облаке
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10h14m-6-6 6 6-6 6"/>
+            </svg>
+          </a>
+          <div class="links">
+            <a href="/ru/docs/install/">Установить у себя</a>
+            <a href="https://github.com/DrengiApp/drengi/releases/tag/v0.19.0">Скачать 0.19.0</a>
+          </div>
+        </div>
       </div>
+      <img class="wallet" src="/wallet.svg" alt="" width="540" height="490">
     </div>
-    <img class="wallet" src="/wallet.svg" alt="" width="540" height="490">
+    <section class="stories">
+      <h2>Зачем вести учёт</h2>
+      <ul>
+        <li>
+          <a href="/ru/docs/why/">В банке же есть графики?</a>
+          <p>Выписка покажет, сколько оставил в супермаркете. А во сколько тебе обходится кот?</p>
+        </li>
+        <li>
+          <a href="/ru/docs/together/">Как вести бюджет вдвоём?</a>
+          <p>Квартплата и продукты общие. Подарок на день рождения хочется оставить сюрпризом.</p>
+        </li>
+        <li>
+          <a href="/ru/docs/business/">Где пятничная выручка?</a>
+          <p>Гости расплатились картой в пятницу. Деньги пришли в понедельник, и почему-то меньше.</p>
+        </li>
+      </ul>
+      <a href="/ru/docs/">Все разборы и справка →</a>
+    </section>
   </main>
 </body>
 </html>
