@@ -16,13 +16,13 @@ redirect_from: /ru/install/maintenance/
 
 ## Запуск и остановка {#service}
 
-| Действие | Сервер | Личный компьютер |
+| Задача | Сервер | Компьютер |
 |---|---|---|
-| Запустить | `bin/drengi server start` | `bin/drengi start` |
-| Проверить | `bin/drengi server check` | `bin/drengi open` |
-| Остановить | `bin/drengi server stop` | `bin/drengi stop` |
-| Сделать копию | `bin/drengi server backup` | `bin/drengi backup` |
-| Обновить | `bin/drengi server update` | `bin/drengi update` |
+| Запуск | `bin/drengi server start` | `bin/drengi start` |
+| Проверка | `bin/drengi server check` | `bin/drengi open` |
+| Остановка | `bin/drengi server stop` | `bin/drengi stop` |
+| Копия | `bin/drengi server backup` | `bin/drengi backup` |
+| Обновление | `bin/drengi server update` | `bin/drengi update` |
 
 `stop` оставляет том с данными. По умолчанию на сервере это `drengi-server_ledger`, на компьютере — `drengi_ledger`. Новая папка с исходниками сама по себе не создаёт новую установку.
 
