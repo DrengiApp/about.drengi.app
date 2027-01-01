@@ -1,0 +1,14 @@
+{% assign image = '/screens/' | append: include.name | append: '.webp' -%}
+<figure class="screen" style="max-inline-size: {{ include.width }}px">
+  <a href="{{ image }}" title="Открыть в полном размере">
+    <picture>
+      {% if include.mobile_width -%}
+      <source media="(max-width: 34rem)" srcset="/screens/{{ include.name }}-mobile.webp"
+              width="{{ include.mobile_width }}" height="{{ include.mobile_height }}">
+      {% endif -%}
+      <img src="{{ image }}" width="{{ include.width }}" height="{{ include.height }}"
+           loading="lazy" decoding="async" alt="{{ include.alt | escape }}">
+    </picture>
+  </a>
+  <figcaption>{{ include.caption | escape }}</figcaption>
+</figure>
