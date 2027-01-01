@@ -79,7 +79,7 @@ pg_restore --exit-on-error -d drengi_restore_test ledger.dump
 2. [Скачай выпуск и проверь контрольную сумму](/ru/docs/install/#download). Распакуй в новый каталог. Перейди в него и выполни `bin/drengi version`. Номер должен совпасть с выпуском.
 3. Запусти `bin/drengi server update`. После остановки записи команда сделает вторую копию, применит миграции и запустит службы. Сохрани обе копии. Если отключал [курсы](#rates) или [Telegram](#telegram), повтори те же переменные окружения.
 4. Выполни `bin/drengi server check`. Проверь сообщение «HTTPS и API доступны», службы `db`, `app`, `receipts`, `debts` и включённые у тебя `rates` и `telegram`.
-5. Обнови вкладку. Проверь вход, версию в меню, последнюю покупку, остаток на знакомую дату и [ссылку для менеджера паролей](/ru/docs/install/server/#change-password). Если используешь [Telegram](/ru/docs/account/#telegram), проверь вход в другом браузере. Для [MCP](/ru/docs/install/server/#mcp) сначала проверь доступность адресов.
+5. [Обнови открытые вкладки](/ru/docs/ui/#update). Проверь вход, версию в меню, последнюю покупку, остаток на знакомую дату и [ссылку для менеджера паролей](/ru/docs/install/server/#change-password). Если используешь [Telegram](/ru/docs/account/#telegram), проверь вход в другом браузере. Для [MCP](/ru/docs/install/server/#mcp) сначала проверь доступность адресов.
 
 ### На компьютере {#local-update}
 
