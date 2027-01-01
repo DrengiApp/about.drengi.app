@@ -91,12 +91,27 @@
     }
     a:hover { text-decoration: underline; text-underline-offset: .25em }
     a:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px }
-    .example { display: grid; min-inline-size: 0; gap: .85rem; font-size: .95rem; color: var(--mint) }
-    .example img { display: block; width: 100%; height: auto; border-radius: .8rem; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent) }
-    .example span { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap }
-    .example small { font-size: inherit; color: var(--muted); font-weight: 400 }
+    .wallet { width: 100%; height: auto }
+    h2 { font-size: 1.65rem; letter-spacing: -.025em }
+    .example h2 { margin-block-end: .5rem }
+    .example p { margin-block: 0 1.5rem; color: var(--muted); text-wrap: pretty }
+    .example p a { display: inline; color: var(--mint); text-decoration: underline; text-underline-offset: .2em }
+    .screens {
+      display: grid;
+      grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr);
+      gap: clamp(1rem, 2.5vw, 2rem);
+      align-items: start;
+      margin-block-end: 2rem;
+    }
+    .screens a { cursor: zoom-in; border-radius: .9rem }
+    .screens img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: inherit;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
+    }
     .stories { padding-block: 1rem 3.5rem }
-    .stories h2 { font-size: 1.65rem; letter-spacing: -.025em }
     .stories ul {
       list-style: none;
       padding: 0;
@@ -112,7 +127,11 @@
       .intro { padding-block: 3dvh 1rem }
       h1 { font-size: clamp(2.1rem, 1rem + 7.3vw, 4.6rem) }
       .intro p { margin-block: 1.2rem 1.5rem }
-      .example { max-inline-size: 35rem; margin-block-start: 1rem }
+      .wallet { max-inline-size: min(25rem, 40dvh); justify-self: center }
+    }
+    @media (max-width: 42rem) {
+      .screens { grid-template-columns: minmax(0, 1fr) }
+      .screens a:last-child { max-inline-size: 24rem; justify-self: center }
     }
     @media (max-width: 26rem) {
       .brand { font-size: 1.35rem; gap: .45rem }
@@ -122,6 +141,7 @@
     }
     @media (max-width: 22rem) {
       header { padding-block: 1rem }
+      .wallet { max-inline-size: 34dvh }
     }
     @media (forced-colors: active) {
       .try { outline: 1px solid LinkText }
@@ -158,15 +178,22 @@
           </div>
         </div>
       </div>
-      <a class="example" href="/ru/docs/ui/reports/#categories">
-        <picture>
-          <source media="(max-width: 34rem)" srcset="/screens/family-phone.webp" width="382" height="339">
-          <img src="/screens/family.webp" width="702" height="615" fetchpriority="high"
-               alt="Расходы по счетам. На одну карту приходится две трети расходов семьи.">
-        </picture>
-        <span><small>Декабрь у Ивановых</small>Как читать отчёт →</span>
-      </a>
+      <img class="wallet" src="/wallet.svg" alt="" width="540" height="490">
     </div>
+    <section class="example">
+      <h2>Декабрь у Ивановых</h2>
+      <p>Борис <a href="/ru/docs/start/#expense">записывает покупку</a> на компьютере, а Лена <a href="/ru/docs/ui/reports/#chart">смотрит отчёт</a> с телефона.</p>
+      <div class="screens">
+        <a href="/screens/family.webp" title="Открыть в полном размере">
+          <img src="/screens/family.webp" width="1366" height="1024" loading="lazy"
+               alt="В тёмной теме Борис вводит 4,80 € за мандарины. Справа видны остатки по счетам, внизу — покупки за день.">
+        </a>
+        <a href="/screens/family-phone.webp" title="Открыть в полном размере">
+          <img src="/screens/family-phone.webp" width="402" height="874" loading="lazy"
+               alt="Светлая тема на телефоне Лены. За декабрь расходы превысили доходы на 57,71 €. На графике выбрано 31 декабря.">
+        </a>
+      </div>
+    </section>
     <section class="stories">
       <h2>Зачем вести учёт</h2>
       <ul>
