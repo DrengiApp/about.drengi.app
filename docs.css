@@ -119,6 +119,12 @@ pre code { padding: 0; font-size: .84em }
 }
 .prompt button:hover { text-decoration: underline }
 .prompt pre { font: inherit; margin-bottom: 0; user-select: all }
+.screen { margin: 1.5em auto 1.8em; break-inside: avoid }
+.screen a, .screen picture, .screen img { display: block; border-radius: .75rem }
+.screen a { cursor: zoom-in; box-shadow: 0 0 0 1px var(--rule) }
+.screen a:hover { box-shadow: 0 0 0 2px var(--mint) }
+.screen img { inline-size: 100%; block-size: auto }
+.screen figcaption { margin-top: .65rem; font-size: .93rem; color: var(--muted); text-wrap: pretty }
 .steps { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1.5rem; display: flex; gap: 1rem }
 .steps a { max-inline-size: 49%; font-weight: 600 }
 .steps [rel="next"] { text-align: end; margin-inline-start: auto }

@@ -27,6 +27,9 @@ class Page(HTMLParser):
         for attr in ("href", "src"):
             if attr in attrs:
                 self.links.append(attrs[attr])
+        for source in attrs.get("srcset", "").split(","):
+            if source.strip():
+                self.links.append(source.split()[0])
         for target in attrs.get("aria-controls", "").split():
             self.links.append("#" + target)
 

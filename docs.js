@@ -20,6 +20,13 @@ new ResizeObserver(() => {
   }
 }).observe(chapters)
 
+for (const img of document.querySelectorAll('.screen source + img')) {
+  const link = img.closest('a')
+  const sync = () => { if (img.currentSrc) link.href = img.currentSrc }
+  img.addEventListener('load', sync)
+  sync()
+}
+
 const copyPrompt = document.querySelector('.prompt button')
 if (copyPrompt && navigator.clipboard?.writeText) {
   copyPrompt.hidden = false
