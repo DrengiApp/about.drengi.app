@@ -33,7 +33,7 @@ docker compose up --help | grep -- --wait
 
 ## Скачать и проверить архив {#download}
 
-В [выпуске 0.21.0 на GitHub](https://github.com/DrengiApp/drengi/releases/tag/v0.21.0) открой **Assets**. Скачай [архив приложения](https://github.com/DrengiApp/drengi/releases/download/v0.21.0/drengi-server-0.21.0.tar.gz) и [файл SHA256SUMS](https://github.com/DrengiApp/drengi/releases/download/v0.21.0/SHA256SUMS). Положи их рядом в пустой каталог и перейди в него.
+В [выпуске 0.22.0 на GitHub](https://github.com/DrengiApp/drengi/releases/tag/v0.22.0) открой **Assets**. Скачай [архив приложения](https://github.com/DrengiApp/drengi/releases/download/v0.22.0/drengi-server-0.22.0.tar.gz) и [файл SHA256SUMS](https://github.com/DrengiApp/drengi/releases/download/v0.22.0/SHA256SUMS). Положи их рядом в пустой каталог и перейди в него.
 
 В Linux выполни `sha256sum -c SHA256SUMS`, в macOS — `shasum -a 256 -c SHA256SUMS`. Убедись, что проверка архива прошла. Распакуй его в новый каталог.
 

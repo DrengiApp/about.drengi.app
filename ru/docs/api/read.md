@@ -93,7 +93,7 @@ drengi_api "$(drengi_link transactions)?period=last-month&type=expense&timezone=
 
 ## Как найти платёж по хешу {#external}
 
-В следующей версии `text` будет искать и по адресам [прикреплённых ссылок](/ru/docs/ui/journal/#external), и по их названиям. Замени `a09f3d12` на фрагмент хеша из адреса перевода. Проверь совпадения по полному хешу.
+Параметр `text` ищет и по адресам [прикреплённых ссылок](/ru/docs/ui/journal/#external), и по их названиям. Замени `a09f3d12` на фрагмент хеша из адреса перевода. Проверь совпадения по полному хешу.
 
 ```bash
 drengi_api "$(drengi_link transactions)?period=all&text=a09f3d12" |
